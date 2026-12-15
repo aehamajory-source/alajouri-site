@@ -3,6 +3,17 @@ from flask import Flask, render_template_string
 
 app = Flask(__name__)
 
+@app.route('/sitemap.xml')
+def sitemap():
+    xml = '''<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url>
+<loc>https://alajouri-site.onrender.com/</loc>
+<priority>1.0</priority>
+</url>
+</urlset>'''
+    return xml, 200, {'Content-Type': 'application/xml'}
+
 html = """
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
