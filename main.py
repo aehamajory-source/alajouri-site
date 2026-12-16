@@ -14,6 +14,16 @@ def sitemap():
 </urlset>'''
     return xml, 200, {'Content-Type': 'application/xml'}
 
+@app.route('/robots.txt')
+def robots():
+    return """User-agent: *
+Allow: /
+
+Sitemap: https://alajouri-site.onrender.com/sitemap.xml
+""", 200, {'Content-Type': 'text/plain; charset=utf-8'}
+
+
+
 html = """
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
